@@ -21,9 +21,10 @@ SaaS de monitoramento de uptime com status page pública.
 Spec: docs/spec.md (critérios CA-01..CA-12). Decisões: docs/adr/. Plano: docs/plan.md.
 
 ## Comandos
-- `npm run dev`: servidor em http://localhost:3000
-- `npm run check`: gate (typecheck + lint + testes). Tarefa só termina com ele verde.
-- `npx vitest run src/lib/x.test.ts`: um arquivo de teste
+- Gerenciador de pacotes: pnpm (não use npm/npx/yarn).
+- `pnpm dev`: servidor em http://localhost:3000
+- `pnpm check`: gate (typecheck + lint + testes). Tarefa só termina com ele verde.
+- `pnpm vitest run src/lib/x.test.ts`: um arquivo de teste
 
 ## Estrutura
 - src/app: rotas do App Router. Server components por padrão.
