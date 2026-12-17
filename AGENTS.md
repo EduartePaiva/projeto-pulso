@@ -16,14 +16,28 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 
 <!-- END:nextjs-agent-upgrade -->
 
-## Workflow: plan first, approve each step
+# Pulso
+SaaS de monitoramento de uptime com status page pública.
+Spec: docs/spec.md (critérios CA-01..CA-12). Decisões: docs/adr/. Plano: docs/plan.md.
 
-Before changing anything (files, dependencies, configuration, commands that change state, or tools outside the project such as editor extensions):
+## Comandos
+- `npm run dev`: servidor em http://localhost:3000
+- `npm run check`: gate (typecheck + lint + testes). Tarefa só termina com ele verde.
+- `npx vitest run src/lib/x.test.ts`: um arquivo de teste
 
-1. Investigate read-only: read files and docs, run commands that change nothing.
-2. Present the full plan as numbered steps. Each step is a single command or a single change, and states what changes, where, and how to undo it.
-3. Ask for approval one step at a time and run a step only after it is approved. Always ask with the AskUserQuestion tool (selectable options in the VS Code extension), never with a free-text question. Each question names the step, its command or change and how to undo it, because the dialog may hide earlier messages. Offer "Approve" and "Skip" as options; the user adjusts a step through the free-text "Other" option.
-4. After each step, report the result before asking for the next. If anything differs from the plan (an error, a side effect, a new finding), stop and present a revised plan instead of improvising.
-5. At the end, verify (lint, typecheck, tests) and summarize what was done, what was skipped and what is still pending.
+## Estrutura
+- src/app: rotas do App Router. Server components por padrão.
+- src/lib: lógica pura, sem next/*, testável sem servidor. Teste em *.test.ts ao lado.
+- src/db: schema e cliente do Drizzle (a partir da aula 4).
+- docs/plans: um plano por fatia, escrito antes do código.
 
-Read-only commands do not need approval.
+## Regras
+- TypeScript strict. Proibido `any` e `@ts-ignore`; use `unknown` e estreite.
+- Teste primeiro para lógica de domínio; o nome do teste cita o CA.
+- Não troque biblioteca nem padrão de docs/adr sem propor um ADR novo.
+- Não altere docs/spec.md sem pedir. Se a spec parecer errada, pare e pergunte.
+- Commits pequenos, em português, no imperativo, citando o CA.
+
+## Proibido
+- Ler ou imprimir arquivos .env*.
+- `git push --force`, `drizzle-kit push`, editar migração já aplicada.
