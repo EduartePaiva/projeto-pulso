@@ -15,3 +15,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Workflow: plan first, approve each step
+
+Before changing anything (files, dependencies, configuration, commands that change state, or tools outside the project such as editor extensions):
+
+1. Investigate read-only: read files and docs, run commands that change nothing.
+2. Present the full plan as numbered steps. Each step is a single command or a single change, and states what changes, where, and how to undo it.
+3. Ask for approval one step at a time and run a step only after it is approved. The user may approve, skip or adjust each step.
+4. After each step, report the result before asking for the next. If anything differs from the plan (an error, a side effect, a new finding), stop and present a revised plan instead of improvising.
+5. At the end, verify (lint, typecheck, tests) and summarize what was done, what was skipped and what is still pending.
+
+Read-only commands do not need approval.
